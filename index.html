@@ -1049,6 +1049,195 @@ body.dark .ep-tab.active { background: #3B82F6; border-color: #3B82F6; }
   .score-bar { font-size: 0.72rem; }
 }
 
+/* ============================================================================
+   FOCUS STUDY MODE & INSTANT-ANSWER PRACTICE ENHANCEMENTS
+   ============================================================================ */
+.study-layout.focus-no-sidebar {
+  grid-template-columns: 1fr;
+  max-width: 920px;
+  margin: 0 auto;
+}
+.study-layout.focus-no-sidebar .study-sidebar {
+  display: none;
+}
+
+.concept-index-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  margin-bottom: 16px;
+}
+.concept-index-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.concept-index-title {
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--navy);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.concept-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.concept-pill {
+  border: 1px solid var(--border-strong);
+  background: var(--surface-alt);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+.concept-pill:hover {
+  border-color: var(--teal);
+  color: var(--teal);
+}
+.concept-pill.active {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #fff;
+}
+
+.focus-banner-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--teal-bg) 80%, var(--surface)), var(--surface));
+  border: 2px solid color-mix(in srgb, var(--teal) 45%, transparent);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  margin-bottom: 16px;
+}
+.focus-banner-info {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+.focus-nav-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.concept-focus-card {
+  border: 2px solid color-mix(in srgb, var(--teal) 35%, var(--border));
+  box-shadow: var(--shadow-md);
+  padding: 26px 28px;
+}
+.concept-focus-btn {
+  border: 1px solid var(--border-strong);
+  background: var(--surface-alt);
+  color: var(--teal);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.14s;
+}
+.concept-focus-btn:hover {
+  background: var(--teal);
+  color: #fff;
+  border-color: var(--teal);
+}
+
+.instant-toggle-pill {
+  background: var(--amber-bg);
+  color: var(--amber);
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--amber) 35%, transparent);
+  font-size: 0.81rem;
+}
+
+.drill-filter-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 14px 16px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 16px;
+}
+.drill-filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1 1 300px;
+}
+.drill-filter-group label { font-size: 0.83rem; color: var(--text-muted); }
+.drill-filter-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.focus-quiz-stage {
+  max-width: 820px;
+  margin: 0 auto;
+}
+.focus-progress-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+.focus-progress-track {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+.focus-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #1B2A4A, #0F766E);
+  transition: width 0.25s ease;
+}
+.focus-quiz-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+.chapter-quiz-cta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: color-mix(in srgb, var(--blue-bg) 55%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--blue) 28%, transparent);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  margin: 18px 0;
+}
+
 </style>
 </head>
 <body>
@@ -1077,7 +1266,7 @@ body.dark .ep-tab.active { background: #3B82F6; border-color: #3B82F6; }
         </button>
         <button class="nav-btn" data-tab="drill" onclick="switchTab('drill')">
           <span class="nav-icon">⚡</span>
-          <span>Luyện Nhanh &amp; Thẻ</span>
+          <span>Luyện Câu Hỏi Ngay</span>
         </button>
         <button class="nav-btn" data-tab="writing" onclick="switchTab('writing')">
           <span class="nav-icon">✍️</span>
@@ -1193,25 +1382,28 @@ body.dark .ep-tab.active { background: #3B82F6; border-color: #3B82F6; }
     <!-- TAB 2: ÔN TẬP THEO CHƯƠNG (SONG NGỮ VN / EN)                        -->
     <!-- =================================================================== -->
     <section id="tab-study" class="tab-view">
-      <div class="study-toolbar">
+      <div class="study-toolbar" id="studyToolbar">
         <div class="search-box">
           <span class="search-icon">🔍</span>
-          <input type="text" id="theorySearch" placeholder="Tìm nhanh khái niệm, ngụy biện, tu từ (vd: only if, post hoc, proof surrogate, syntactic...)" oninput="renderStudyContent()" />
+          <input type="text" id="theorySearch" placeholder="Tìm nhanh khái niệm, ngụy biện, tu từ (vd: only if, post hoc, proof surrogate, syntactic...)" oninput="onTheorySearchInput()" />
         </div>
         <div class="toolbar-controls">
+          <button class="btn btn-sm btn-teal" id="toggleSidebarBtn" onclick="toggleStudySidebar()" title="Ẩn hoặc hiện danh sách chọn chương để tập trung tối đa">
+            🎯 Tập trung (Ẩn mục lục)
+          </button>
           <div class="seg-control" id="langModeControl">
-            <button class="seg-btn active" data-lang="both" onclick="setLangMode('both')">Song ngữ VN+EN</button>
-            <button class="seg-btn" data-lang="vi" onclick="setLangMode('vi')">Tiếng Việt</button>
-            <button class="seg-btn" data-lang="en" onclick="setLangMode('en')">English</button>
+            <button class="seg-btn active" data-lang="both" onclick="setLangMode('both')">VN+EN</button>
+            <button class="seg-btn" data-lang="vi" onclick="setLangMode('vi')">VN</button>
+            <button class="seg-btn" data-lang="en" onclick="setLangMode('en')">EN</button>
           </div>
           <label class="toggle-chip">
-            <input type="checkbox" id="hideExcludedToggle" onchange="renderStudySidebar(); renderStudyContent();" />
-            <span>Ẩn chương không thi (Ch.4, 12)</span>
+            <input type="checkbox" id="hideExcludedToggle" checked onchange="renderStudySidebar(); renderStudyContent();" />
+            <span>Ẩn chương ko thi</span>
           </label>
         </div>
       </div>
 
-      <div class="study-layout">
+      <div class="study-layout" id="studyLayout">
         <aside class="study-sidebar" id="studySidebar"></aside>
         <div class="study-main" id="studyMain"></div>
       </div>
@@ -1256,6 +1448,10 @@ body.dark .ep-tab.active { background: #3B82F6; border-color: #3B82F6; }
             </div>
           </div>
           <div class="exam-bar-right">
+            <label class="toggle-chip instant-toggle-pill" title="Bật để xem đáp án và giải thích ngay sau mỗi câu chọn">
+              <input type="checkbox" id="examInstantToggle" onchange="toggleExamInstantMode()" />
+              <span>⚡ Hiện đáp án ngay</span>
+            </label>
             <div class="timer-box" id="examTimerBox">
               <span>⏱</span>
               <span id="examTimerDisplay">90:00</span>
@@ -1292,18 +1488,52 @@ body.dark .ep-tab.active { background: #3B82F6; border-color: #3B82F6; }
       <div class="panel">
         <div class="panel-header">
           <div>
-            <h2>⚡ Luyện Tập Nhanh Theo Chuyên Đề Trọng Tâm</h2>
-            <p class="muted">Rèn phản xạ nhận diện siêu tốc cho 4 nhóm câu hỏi chiếm >80% đề trắc nghiệm</p>
+            <h2>⚡ Luyện Câu Hỏi — Hiện Đáp Án &amp; Giải Thích Ngay Khi Chọn</h2>
+            <p class="muted">Ngân hàng 140 câu trắc nghiệm (tổng hợp 4 bộ đề, chuyên đề &amp; đề cũ) — bấm đáp án hiện đúng/sai + giải thích ngay lập tức!</p>
           </div>
           <div class="seg-control">
-            <button class="seg-btn active" id="modeQuizBtn" onclick="switchDrillSubMode('quiz')">🎯 Trắc nghiệm chuyên đề</button>
-            <button class="seg-btn" id="modeFlashBtn" onclick="switchDrillSubMode('flashcards')">🃏 Flashcards Song ngữ (26 thẻ)</button>
+            <button class="seg-btn active" id="modeQuizBtn" onclick="switchDrillSubMode('quiz')">⚡ Câu hỏi đáp án ngay</button>
+            <button class="seg-btn" id="modeFlashBtn" onclick="switchDrillSubMode('flashcards')">🃏 Flashcards (26 thẻ)</button>
           </div>
         </div>
 
         <!-- Drill Quiz Mode -->
         <div id="drillQuizView">
-          <div class="drill-pills" id="drillSetPills"></div>
+          <div class="drill-filter-bar">
+            <div class="drill-filter-group">
+              <label for="drillSourceSelect"><strong>Chọn nguồn / Chương tập trung:</strong></label>
+              <select id="drillSourceSelect" class="select-input" onchange="onDrillSourceChange()">
+                <optgroup label="Luyện theo từng chương (Focus 1 chương)">
+                  <option value="ch:1">Chương 1 — Nền tảng, Claim &amp; Issue</option>
+                  <option value="ch:2">Chương 2 — Diễn dịch, Quy nạp &amp; Sơ đồ</option>
+                  <option value="ch:3">Chương 3 — Clear Thinking &amp; Ambiguity</option>
+                  <option value="ch:5">Chương 5 — Rhetorical Devices (Moore)</option>
+                  <option value="ch:6">Chương 6 — Relevance Fallacies</option>
+                  <option value="ch:7">Chương 7 — Induction Fallacies</option>
+                  <option value="ch:8">Chương 8 — Formal &amp; Language Fallacies</option>
+                  <option value="ch:9">Chương 9 — Categorical Logic (A/E/I/O)</option>
+                  <option value="ch:10">Chương 10 — Truth-Functional Logic (If/Only If)</option>
+                  <option value="ch:11">Chương 11 — Inductive Reasoning &amp; Causal</option>
+                </optgroup>
+                <optgroup label="Luyện theo Chuyên đề &amp; Kho đề">
+                  <option value="set:clearThinking" selected>🎯 Chuyên đề: Lỗi Clear Thinking (Ch.3)</option>
+                  <option value="set:rhetoric">🎯 Chuyên đề: Tu Từ Chuẩn Moore (Ch.5)</option>
+                  <option value="set:fallacies">🎯 Chuyên đề: Săn Ngụy Biện (Ch.6–8)</option>
+                  <option value="set:logicLab">🎯 Chuyên đề: Logic Ch.9 &amp; Ch.10</option>
+                  <option value="archive">📂 Kho Đề Cũ Gốc (Midterm / Practice / Ảnh thi)</option>
+                  <option value="all">🔥 Tổng ôn Toàn bộ 140 câu (Tất cả chương)</option>
+                </optgroup>
+              </select>
+            </div>
+            <div class="drill-filter-actions">
+              <div class="seg-control">
+                <button class="seg-btn active" id="drillFocusModeBtn" onclick="setDrillViewMode('focus')">🎯 Tập trung từng câu</button>
+                <button class="seg-btn" id="drillListModeBtn" onclick="setDrillViewMode('list')">📋 Xem danh sách</button>
+              </div>
+              <button class="btn btn-sm btn-outline" onclick="shuffleActiveDrill()">🔀 Xáo câu hỏi</button>
+              <button class="btn btn-sm btn-ghost" onclick="resetActiveDrill()">🔄 Làm lại</button>
+            </div>
+          </div>
           <div id="drillArena"></div>
         </div>
 
@@ -4095,6 +4325,10 @@ let state = {
   examHistory: JSON.parse(localStorage.getItem(STORAGE_KEYS.examHistory) || "[]"),
   studioDrafts: JSON.parse(localStorage.getItem(STORAGE_KEYS.studioDrafts) || "{}"),
 
+  // Study Focus state
+  studyHideSidebar: false,
+  focusedConceptIdx: null,
+
   // Ch. 9 interactive square state
   squareState: { claim: "A", val: "T" },
   // Ch. 10 interactive logic preset
@@ -4108,15 +4342,19 @@ let state = {
   examPart2Rubric: {},
   examPart3Rubric: {},
   examSubmitted: false,
+  examInstantMode: false,
   examSecondsLeft: 90 * 60,
   examTimerPaused: false,
   examTimerInterval: null,
   archiveRevealAll: false,
 
-  // Drill state
+  // Drill & Instant-Answer Bank state
   drillSubMode: "quiz",
-  activeDrillKey: "clearThinking",
+  drillSource: "set:clearThinking",
+  drillViewMode: "focus",
+  drillItems: [],
   drillAnswers: {},
+  drillFocusIndex: 0,
 
   // Flashcards state
   filteredCards: [...FLASHCARDS_DATA],
@@ -4333,22 +4571,78 @@ function renderStudySidebar() {
 
 function selectChapter(chId) {
   state.selectedChapterId = chId;
+  state.focusedConceptIdx = null;
   document.getElementById("theorySearch").value = "";
   renderStudySidebar();
   renderStudyContent();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function onTheorySearchInput() {
+  state.focusedConceptIdx = null;
+  renderStudyContent();
+}
+
+function toggleStudySidebar(forceState) {
+  state.studyHideSidebar = typeof forceState === "boolean" ? forceState : !state.studyHideSidebar;
+  const layout = document.getElementById("studyLayout");
+  const btn = document.getElementById("toggleSidebarBtn");
+  if (layout) layout.classList.toggle("focus-no-sidebar", state.studyHideSidebar);
+  if (btn) {
+    btn.textContent = state.studyHideSidebar ? "📂 Hiện danh sách chương" : "🎯 Tập trung (Ẩn mục lục)";
+    btn.className = state.studyHideSidebar ? "btn btn-sm btn-outline" : "btn btn-sm btn-teal";
+  }
+}
+
+function focusConcept(idx) {
+  state.focusedConceptIdx = idx;
+  toggleStudySidebar(true);
+  renderStudyContent();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function exitConceptFocus() {
+  state.focusedConceptIdx = null;
+  renderStudyContent();
+}
+
+function stepFocusedConcept(delta) {
+  const ch = CHAPTERS_DATA.find(c => c.id === state.selectedChapterId) || CHAPTERS_DATA[0];
+  if (state.focusedConceptIdx === null) return;
+  const next = state.focusedConceptIdx + delta;
+  if (next >= 0 && next < ch.concepts.length) {
+    state.focusedConceptIdx = next;
+    renderStudyContent();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+}
+
+function openChapterInstantQuiz(chNum) {
+  state.drillSource = `ch:${chNum}`;
+  state.drillSubMode = "quiz";
+  state.drillViewMode = "focus";
+  const sel = document.getElementById("drillSourceSelect");
+  if (sel) sel.value = state.drillSource;
+  loadDrillSource(state.drillSource);
+  switchTab("drill");
+  switchDrillSubMode("quiz");
 }
 
 function renderStudyContent() {
   const main = document.getElementById("studyMain");
   const query = (document.getElementById("theorySearch")?.value || "").trim().toLowerCase();
 
+  // Sync layout sidebar class
+  const layout = document.getElementById("studyLayout");
+  if (layout) layout.classList.toggle("focus-no-sidebar", state.studyHideSidebar);
+
   // Global search mode across all chapters
   if (query.length >= 2) {
     const matches = [];
     CHAPTERS_DATA.forEach(ch => {
-      ch.concepts.forEach(c => {
+      ch.concepts.forEach((c, cIdx) => {
         const blob = `${c.termEn} ${c.termVi} ${c.defEn} ${c.defVi} ${c.tip} ${c.examples.map(e => e.en + " " + e.vi).join(" ")}`.toLowerCase();
-        if (blob.includes(query)) matches.push({ ch, c });
+        if (blob.includes(query)) matches.push({ ch, c, cIdx });
       });
     });
 
@@ -4362,7 +4656,7 @@ function renderStudyContent() {
         <h1>Kết quả tìm kiếm cho "${escapeHtml(query)}" (${matches.length} mục)</h1>
         <p class="muted">Tìm kiếm toàn bộ nội dung song ngữ Chương 1–12</p>
       </div>
-      ${matches.map(m => renderConceptCard(m.c, `Chương ${m.ch.number} — ${m.ch.titleEn}`)).join("")}
+      ${matches.map(m => renderConceptCard(m.c, `Chương ${m.ch.number} — ${m.ch.titleEn}`, null)).join("")}
     `;
     return;
   }
@@ -4371,16 +4665,63 @@ function renderStudyContent() {
   const ch = CHAPTERS_DATA.find(c => c.id === state.selectedChapterId) || CHAPTERS_DATA[0];
   const isDone = state.reviewedChapters.includes(ch.id);
   const badgeCls = ch.priority === "critical" ? "badge-danger" : ch.priority === "excluded" ? "badge-muted" : "badge-teal";
+  const chQuestionsCount = ch.priority !== "excluded" ? getQuestionsForSource(`ch:${ch.number}`).length : 0;
+
+  // SINGLE-CONCEPT FOCUS VIEW (Hide all clutter & other concepts!)
+  if (state.focusedConceptIdx !== null && ch.concepts[state.focusedConceptIdx]) {
+    const idx = state.focusedConceptIdx;
+    const concept = ch.concepts[idx];
+    const total = ch.concepts.length;
+    main.innerHTML = `
+      <div class="focus-banner-bar">
+        <div>
+          <div style="font-size:0.75rem;font-weight:800;color:var(--teal);text-transform:uppercase;letter-spacing:0.05em">🎯 ĐANG TẬP TRUNG 1 NỘI DUNG • Chương ${ch.number} (${idx + 1}/${total})</div>
+          <div class="focus-banner-info">${concept.termEn} — ${concept.termVi}</div>
+        </div>
+        <div class="focus-nav-actions">
+          <button class="btn btn-sm btn-outline" onclick="exitConceptFocus()">← Xem toàn bộ Chương ${ch.number}</button>
+          <button class="btn btn-sm btn-ghost" onclick="toggleStudySidebar()">${state.studyHideSidebar ? "📂 Chọn chương" : "Ẩn chọn chương"}</button>
+          ${chQuestionsCount > 0 ? `<button class="btn btn-sm btn-primary" onclick="openChapterInstantQuiz(${ch.number})">⚡ Làm ${chQuestionsCount} câu Ch.${ch.number}</button>` : ""}
+        </div>
+      </div>
+
+      <div class="concept-index-panel" style="padding:12px 14px">
+        <div class="concept-pills">
+          ${ch.concepts.map((c, ci) => `
+            <button class="concept-pill ${ci === idx ? "active" : ""}" onclick="focusConcept(${ci})">
+              ${ci + 1}. ${c.termEn.split("(")[0].trim()}
+            </button>
+          `).join("")}
+        </div>
+      </div>
+
+      ${renderConceptCard(concept, null, idx, true)}
+
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px;flex-wrap:wrap">
+        <button class="btn btn-outline" ${idx === 0 ? "disabled" : ""} onclick="stepFocusedConcept(-1)">← Mục trước</button>
+        <button class="btn btn-ghost" onclick="exitConceptFocus()">📋 Mở lại toàn bộ Chương ${ch.number}</button>
+        <button class="btn btn-primary" ${idx === total - 1 ? "disabled" : ""} onclick="stepFocusedConcept(1)">Mục tiếp theo →</button>
+      </div>
+    `;
+    return;
+  }
 
   let html = `
     <div class="chapter-header-card">
       <div class="chapter-header-top">
         <span class="badge ${badgeCls}">${ch.priorityLabel}</span>
-        ${ch.priority !== "excluded" ? `
-          <button class="btn btn-sm ${isDone ? "btn-teal" : "btn-outline"}" onclick="toggleChapterReviewed('${ch.id}')">
-            ${isDone ? "✓ Đã hoàn thành ôn chương này" : "○ Đánh dấu đã ôn xong"}
-          </button>
-        ` : ""}
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          ${chQuestionsCount > 0 ? `
+            <button class="btn btn-sm btn-primary" onclick="openChapterInstantQuiz(${ch.number})">
+              ⚡ Luyện ${chQuestionsCount} câu Ch.${ch.number} (Đáp án ngay)
+            </button>
+          ` : ""}
+          ${ch.priority !== "excluded" ? `
+            <button class="btn btn-sm ${isDone ? "btn-teal" : "btn-outline"}" onclick="toggleChapterReviewed('${ch.id}')">
+              ${isDone ? "✓ Đã ôn xong" : "○ Đánh dấu đã ôn"}
+            </button>
+          ` : ""}
+        </div>
       </div>
       <h1>${ch.titleVi}</h1>
       <div class="chapter-en-title">${ch.titleEn}</div>
@@ -4391,11 +4732,42 @@ function renderStudyContent() {
     </div>
   `;
 
+  // Quick Concept Focus Index (Click ANY topic to isolate & focus solely on it!)
+  if (ch.concepts.length > 1) {
+    html += `
+      <div class="concept-index-panel">
+        <div class="concept-index-head">
+          <span class="concept-index-title">🎯 Chọn 1 mục để mở chế độ Tập trung (Ẩn hết phần thừa):</span>
+          <span class="muted" style="margin:0;font-size:0.8rem">${ch.concepts.length} phần nội dung trong Chương ${ch.number}</span>
+        </div>
+        <div class="concept-pills">
+          ${ch.concepts.map((c, ci) => `
+            <button class="concept-pill" onclick="focusConcept(${ci})">
+              ${ci + 1}. ${c.termEn.split("(")[0].trim()}
+            </button>
+          `).join("")}
+        </div>
+      </div>
+    `;
+  }
+
   if (ch.hasDiagramWidget) html += renderCh2DiagramWidget();
   if (ch.hasSquareWidget) html += renderCh9SquareWidget();
   if (ch.hasLogicLab) html += renderCh10LogicWidget();
 
-  html += ch.concepts.map(c => renderConceptCard(c)).join("");
+  html += ch.concepts.map((c, ci) => renderConceptCard(c, null, ci, false)).join("");
+
+  if (chQuestionsCount > 0) {
+    html += `
+      <div class="chapter-quiz-cta">
+        <div>
+          <strong>⚡ Ôn xong Chương ${ch.number} rồi? Test ngay lập tức!</strong>
+          <div class="muted" style="margin:2px 0 0">Làm ${chQuestionsCount} câu trắc nghiệm chọn lọc của Chương ${ch.number} — hiện đáp án &amp; giải thích ngay sau mỗi cú click.</div>
+        </div>
+        <button class="btn btn-primary" onclick="openChapterInstantQuiz(${ch.number})">🚀 Làm ngay ${chQuestionsCount} câu Ch.${ch.number}</button>
+      </div>
+    `;
+  }
 
   // Quick bottom navigation between chapters
   const idx = CHAPTERS_DATA.findIndex(x => x.id === ch.id);
@@ -4411,17 +4783,20 @@ function renderStudyContent() {
   main.innerHTML = html;
 }
 
-function renderConceptCard(c, chapterTag) {
+function renderConceptCard(c, chapterTag, conceptIdx, isFocusedMode) {
   const showVi = state.langMode === "both" || state.langMode === "vi";
   const showEn = state.langMode === "both" || state.langMode === "en";
   return `
-    <article class="concept-card">
+    <article class="concept-card ${isFocusedMode ? "concept-focus-card" : ""}">
       <div class="concept-head">
         <div>
           ${chapterTag ? `<div style="font-size:0.75rem;color:var(--text-muted);font-weight:700;margin-bottom:3px">${chapterTag}</div>` : ""}
           <div class="concept-en">${c.termEn}</div>
           <div class="concept-vi">${c.termVi}</div>
         </div>
+        ${!isFocusedMode && conceptIdx !== null && conceptIdx !== undefined ? `
+          <button class="concept-focus-btn" onclick="focusConcept(${conceptIdx})" title="Chỉ hiện riêng mục này, ẩn hết các phần khác">🎯 Tập trung mục này</button>
+        ` : ""}
       </div>
 
       <div class="def-grid ${state.langMode !== "both" ? "single" : ""}">
@@ -4738,6 +5113,7 @@ function startMockExam(examId) {
   state.examPart2Rubric = {};
   state.examPart3Rubric = {};
   state.examSubmitted = false;
+  state.examInstantMode = !!document.getElementById("examInstantToggle")?.checked;
   state.examSecondsLeft = exam.duration * 60;
   state.examTimerPaused = false;
 
@@ -4809,46 +5185,7 @@ function renderActiveExamContent() {
   if (!ex) return;
 
   renderQuestionMap();
-
-  // PART 1: 20 MCQs
-  const p1 = document.getElementById("examPart1Container");
-  const letters = ["A", "B", "C", "D"];
-  p1.innerHTML = ex.mcqs.map((q, idx) => {
-    const picked = state.examAnswers[q.id];
-    const isFlagged = !!state.examFlags[q.id];
-    return `
-      <div class="mcq-card" id="exam-q-${q.id}">
-        <div class="mcq-top">
-          <span class="mcq-num">Câu ${idx + 1} / 20 (2.5đ) • <span class="badge badge-muted">Ch. ${q.ch}</span></span>
-          <button class="flag-btn ${isFlagged ? "active" : ""}" onclick="toggleExamFlag(${q.id})">${isFlagged ? "🚩 Đã đánh dấu" : "⚐ Đánh dấu xem lại"}</button>
-        </div>
-        <div class="mcq-q">${q.q}</div>
-        <div class="mcq-options">
-          ${q.options.map((opt, oi) => {
-            let cls = "";
-            if (state.examSubmitted) {
-              if (oi === q.answer) cls = "opt-correct";
-              else if (picked === oi) cls = "opt-wrong";
-            } else if (picked === oi) {
-              cls = "selected";
-            }
-            return `
-              <button class="mcq-opt ${cls}" ${state.examSubmitted ? "disabled" : ""} onclick="selectExamOption(${q.id}, ${oi})">
-                <span class="opt-letter">${letters[oi]}</span>
-                <span>${opt}</span>
-              </button>
-            `;
-          }).join("")}
-        </div>
-        ${state.examSubmitted ? `
-          <div class="mcq-explanation">
-            <strong>${picked === q.answer ? "✅ Chính xác (+2.5đ)" : `❌ Chưa đúng (Đáp án chuẩn: ${letters[q.answer]})`}</strong><br>
-            ${q.exp}
-          </div>
-        ` : ""}
-      </div>
-    `;
-  }).join("");
+  renderExamPart1Only();
 
   // PART 2: Evaluating an Argument (20 pts)
   const p2 = document.getElementById("examPart2Container");
@@ -4947,12 +5284,71 @@ function renderActiveExamContent() {
   `;
 }
 
+function toggleExamInstantMode() {
+  state.examInstantMode = !!document.getElementById("examInstantToggle")?.checked;
+  renderExamPart1Only();
+  renderQuestionMap();
+}
+
+function renderExamPart1Only() {
+  const ex = state.activeExam;
+  if (!ex) return;
+  const p1 = document.getElementById("examPart1Container");
+  const letters = ["A", "B", "C", "D"];
+  p1.innerHTML = ex.mcqs.map((q, idx) => {
+    const picked = state.examAnswers[q.id];
+    const hasPicked = picked !== undefined;
+    const reveal = state.examSubmitted || (state.examInstantMode && hasPicked);
+    const isFlagged = !!state.examFlags[q.id];
+    return `
+      <div class="mcq-card" id="exam-q-${q.id}">
+        <div class="mcq-top">
+          <span class="mcq-num">Câu ${idx + 1} / 20 (2.5đ) • <span class="badge badge-muted">Ch. ${q.ch}</span></span>
+          <div style="display:flex;align-items:center;gap:8px">
+            ${reveal ? `<span class="badge ${picked === q.answer ? "badge-success" : "badge-danger"}">${picked === q.answer ? "✓ Đúng" : "✗ Sai"}</span>` : ""}
+            <button class="flag-btn ${isFlagged ? "active" : ""}" onclick="toggleExamFlag(${q.id})">${isFlagged ? "🚩 Đã đánh dấu" : "⚐ Đánh dấu xem lại"}</button>
+          </div>
+        </div>
+        <div class="mcq-q">${q.q}</div>
+        <div class="mcq-options">
+          ${q.options.map((opt, oi) => {
+            let cls = "";
+            if (reveal) {
+              if (oi === q.answer) cls = "opt-correct";
+              else if (picked === oi) cls = "opt-wrong";
+            } else if (picked === oi) {
+              cls = "selected";
+            }
+            return `
+              <button class="mcq-opt ${cls}" ${reveal ? "disabled" : ""} onclick="selectExamOption(${q.id}, ${oi})">
+                <span class="opt-letter">${letters[oi]}</span>
+                <span>${opt}</span>
+              </button>
+            `;
+          }).join("")}
+        </div>
+        ${reveal ? `
+          <div class="mcq-explanation">
+            <strong>${picked === q.answer ? "✅ Chính xác (+2.5đ)" : `❌ Chưa đúng (Đáp án chuẩn: ${letters[q.answer]})`}</strong><br>
+            ${q.exp}
+          </div>
+        ` : ""}
+      </div>
+    `;
+  }).join("");
+}
+
 function selectExamOption(qId, optIdx) {
   if (state.examSubmitted) return;
+  if (state.examInstantMode && state.examAnswers[qId] !== undefined) return;
   state.examAnswers[qId] = optIdx;
-  const card = document.getElementById("exam-q-" + qId);
-  if (card) {
-    card.querySelectorAll(".mcq-opt").forEach((btn, i) => btn.classList.toggle("selected", i === optIdx));
+  if (state.examInstantMode) {
+    renderExamPart1Only();
+  } else {
+    const card = document.getElementById("exam-q-" + qId);
+    if (card) {
+      card.querySelectorAll(".mcq-opt").forEach((btn, i) => btn.classList.toggle("selected", i === optIdx));
+    }
   }
   renderQuestionMap();
 }
@@ -4974,9 +5370,10 @@ function renderQuestionMap() {
   if (!ex || !map) return;
   map.innerHTML = ex.mcqs.map((q, idx) => {
     let cls = "";
-    if (state.examSubmitted) {
+    const hasPicked = state.examAnswers[q.id] !== undefined;
+    if (state.examSubmitted || (state.examInstantMode && hasPicked)) {
       cls = state.examAnswers[q.id] === q.answer ? "correct" : "wrong";
-    } else if (state.examAnswers[q.id] !== undefined) {
+    } else if (hasPicked) {
       cls = "answered";
     }
     if (state.examFlags[q.id]) cls += " flagged";
@@ -5329,8 +5726,94 @@ function renderExamDataTable(tableId) {
 }
 
 // ============================================================================
-// TAB 4: TARGETED DRILL LAB & 3D FLASHCARDS
+// TAB 4: INSTANT-ANSWER QUESTION BANK (140 QUESTIONS) & 3D FLASHCARDS
 // ============================================================================
+function getAllCombinedQuestions() {
+  const all = [];
+  const drillChMap = { clearThinking: 3, rhetoric: 5, fallacies: 6, logicLab: 10 };
+  Object.keys(DRILL_SETS).forEach(k => {
+    DRILL_SETS[k].items.forEach((it, i) => {
+      all.push({
+        uid: `drill_${k}_${i}`,
+        ch: it.ch || drillChMap[k] || 6,
+        source: DRILL_SETS[k].titleVi,
+        q: it.q,
+        options: it.options,
+        answer: it.answer,
+        exp: it.exp
+      });
+    });
+  });
+  MOCK_EXAMS.forEach(m => {
+    m.mcqs.forEach(q => {
+      all.push({
+        uid: `${m.id}_q${q.id}`,
+        ch: q.ch,
+        source: m.titleVi,
+        q: q.q,
+        options: q.options,
+        answer: q.answer,
+        exp: q.exp
+      });
+    });
+  });
+  PAST_EXAM_ARCHIVE.forEach((p, i) => {
+    all.push({
+      uid: `arch_${i}`,
+      ch: p.ch,
+      source: p.source,
+      q: p.q,
+      options: p.options,
+      answer: p.answer,
+      exp: p.exp
+    });
+  });
+  return all;
+}
+
+function getQuestionsForSource(sourceKey) {
+  if (sourceKey.startsWith("set:")) {
+    const k = sourceKey.slice(4);
+    const ds = DRILL_SETS[k];
+    if (!ds) return [];
+    const chGuess = { clearThinking: 3, rhetoric: 5, fallacies: 6, logicLab: 10 }[k] || 6;
+    return ds.items.map((it, i) => ({
+      uid: `set_${k}_${i}`,
+      ch: it.ch || chGuess,
+      source: ds.titleVi,
+      q: it.q,
+      options: it.options,
+      answer: it.answer,
+      exp: it.exp
+    }));
+  }
+  if (sourceKey === "archive") {
+    return PAST_EXAM_ARCHIVE.map((p, i) => ({
+      uid: `arch_${i}`,
+      ch: p.ch,
+      source: p.source,
+      q: p.q,
+      options: p.options,
+      answer: p.answer,
+      exp: p.exp
+    }));
+  }
+  const all = getAllCombinedQuestions();
+  if (sourceKey === "all") return all;
+  if (sourceKey.startsWith("ch:")) {
+    const chNum = Number(sourceKey.slice(3));
+    return all.filter(it => Number(it.ch) === chNum);
+  }
+  return all;
+}
+
+function loadDrillSource(sourceKey) {
+  state.drillSource = sourceKey;
+  state.drillItems = getQuestionsForSource(sourceKey);
+  state.drillFocusIndex = 0;
+  renderDrillArena();
+}
+
 function switchDrillSubMode(mode) {
   state.drillSubMode = mode;
   document.getElementById("modeQuizBtn").classList.toggle("active", mode === "quiz");
@@ -5341,48 +5824,152 @@ function switchDrillSubMode(mode) {
 }
 
 function renderDrillTab() {
-  const pills = document.getElementById("drillSetPills");
-  pills.innerHTML = Object.keys(DRILL_SETS).map(k => `
-    <button class="drill-pill ${state.activeDrillKey === k ? "active" : ""}" onclick="selectDrillSet('${k}')">
-      ${DRILL_SETS[k].titleVi}
-    </button>
-  `).join("");
+  const sel = document.getElementById("drillSourceSelect");
+  if (sel) sel.value = state.drillSource;
+  if (!state.drillItems.length) {
+    state.drillItems = getQuestionsForSource(state.drillSource);
+  }
   renderDrillArena();
   renderFlashcard();
 }
 
-function selectDrillSet(key) {
-  state.activeDrillKey = key;
-  renderDrillTab();
+function onDrillSourceChange() {
+  const sel = document.getElementById("drillSourceSelect");
+  if (!sel) return;
+  loadDrillSource(sel.value);
+}
+
+function setDrillViewMode(mode) {
+  state.drillViewMode = mode;
+  document.getElementById("drillFocusModeBtn")?.classList.toggle("active", mode === "focus");
+  document.getElementById("drillListModeBtn")?.classList.toggle("active", mode === "list");
+  renderDrillArena();
+}
+
+function shuffleActiveDrill() {
+  for (let i = state.drillItems.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [state.drillItems[i], state.drillItems[j]] = [state.drillItems[j], state.drillItems[i]];
+  }
+  state.drillFocusIndex = 0;
+  renderDrillArena();
+}
+
+function resetActiveDrill() {
+  state.drillAnswers[state.drillSource] = {};
+  state.drillFocusIndex = 0;
+  renderDrillArena();
+}
+
+function stepDrillFocus(delta) {
+  const next = state.drillFocusIndex + delta;
+  if (next >= 0 && next < state.drillItems.length) {
+    state.drillFocusIndex = next;
+    renderDrillArena();
+  }
+}
+
+function jumpDrillFocus(idx) {
+  if (idx >= 0 && idx < state.drillItems.length) {
+    state.drillFocusIndex = idx;
+    renderDrillArena();
+  }
 }
 
 function renderDrillArena() {
-  const ds = DRILL_SETS[state.activeDrillKey];
-  const ansMap = state.drillAnswers[state.activeDrillKey] || {};
-  const total = ds.items.length;
-  const answered = Object.keys(ansMap).length;
-  const correct = ds.items.filter((it, idx) => ansMap[idx] === it.answer).length;
+  const items = state.drillItems;
+  const ansMap = state.drillAnswers[state.drillSource] || {};
+  const total = items.length;
+  const answered = items.filter(it => ansMap[it.uid] !== undefined).length;
+  const correct = items.filter(it => ansMap[it.uid] === it.answer).length;
   const letters = ["A", "B", "C", "D"];
-
   const arena = document.getElementById("drillArena");
+  if (!arena) return;
+
+  if (!total) {
+    arena.innerHTML = `<div class="panel"><p class="muted">Không có câu hỏi nào cho mục này.</p></div>`;
+    return;
+  }
+
+  // FOCUS 1-BY-1 MODE
+  if (state.drillViewMode === "focus") {
+    const idx = Math.min(state.drillFocusIndex, total - 1);
+    const item = items[idx];
+    const picked = ansMap[item.uid];
+    const hasPicked = picked !== undefined;
+    const pct = Math.round(((idx + 1) / total) * 100);
+
+    arena.innerHTML = `
+      <div class="focus-quiz-stage">
+        <div class="focus-progress-row">
+          <span>Câu ${idx + 1} / ${total} • <span class="badge badge-navy">Chương ${item.ch}</span></span>
+          <span class="badge badge-teal">Đúng: ${correct} / ${answered} đã làm</span>
+        </div>
+        <div class="focus-progress-track"><div class="focus-progress-fill" style="width:${pct}%"></div></div>
+
+        <div class="mcq-card concept-focus-card">
+          <div class="mcq-top">
+            <span class="mcq-num" style="font-size:0.82rem;color:var(--text-muted)">${item.source}</span>
+            ${hasPicked ? `<span class="badge ${picked === item.answer ? "badge-success" : "badge-danger"}">${picked === item.answer ? "✓ Chính xác!" : "✗ Chưa đúng"}</span>` : `<span class="badge badge-warning">⚡ Chọn để xem đáp án ngay</span>`}
+          </div>
+          <div class="mcq-q" style="font-size:1.05rem">${item.q}</div>
+          <div class="mcq-options">
+            ${item.options.map((opt, oi) => {
+              let cls = "";
+              if (hasPicked) {
+                if (oi === item.answer) cls = "opt-correct";
+                else if (oi === picked) cls = "opt-wrong";
+              }
+              return `
+                <button class="mcq-opt ${cls}" ${hasPicked ? "disabled" : ""} onclick="answerDrill('${item.uid}', ${oi})">
+                  <span class="opt-letter">${letters[oi]}</span>
+                  <span>${opt}</span>
+                </button>
+              `;
+            }).join("")}
+          </div>
+          ${hasPicked ? `
+            <div class="mcq-explanation">
+              <strong>${picked === item.answer ? "✅ Chính xác!" : `❌ Đáp án chuẩn: ${letters[item.answer]}`}</strong><br>
+              ${item.exp}
+            </div>
+          ` : ""}
+        </div>
+
+        <div class="focus-quiz-footer">
+          <button class="btn btn-outline" ${idx === 0 ? "disabled" : ""} onclick="stepDrillFocus(-1)">← Câu trước</button>
+          <span class="muted" style="margin:0;font-size:0.83rem">${answered === total ? `🎉 Đã hoàn thành toàn bộ (${correct}/${total} câu đúng)!` : "Bấm đáp án để xem giải thích ngay lập tức"}</span>
+          <button class="btn btn-primary" ${idx === total - 1 ? "disabled" : ""} onclick="stepDrillFocus(1)">Câu tiếp theo →</button>
+        </div>
+
+        ${total <= 40 ? `
+          <div class="q-map" style="margin-top:16px;justify-content:center">
+            ${items.map((it, i) => {
+              const p = ansMap[it.uid];
+              let cls = p === undefined ? "" : (p === it.answer ? "correct" : "wrong");
+              if (i === idx) cls += " flagged";
+              return `<button class="q-dot ${cls}" onclick="jumpDrillFocus(${i})">${i + 1}</button>`;
+            }).join("")}
+          </div>
+        ` : ""}
+      </div>
+    `;
+    return;
+  }
+
+  // FULL LIST MODE (Instant reveal per question)
   arena.innerHTML = `
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;padding:12px 16px;background:var(--surface-alt);border-radius:10px;border:1px solid var(--border)">
-      <div>
-        <strong>${ds.titleEn}</strong>
-        <div class="muted" style="margin:2px 0 0">${ds.desc}</div>
-      </div>
-      <div style="display:flex;align-items:center;gap:10px">
-        <span class="badge badge-teal">Đúng: ${correct}/${answered} (Tổng ${total} câu)</span>
-        <button class="btn btn-sm btn-ghost" onclick="resetDrillSet()">🔄 Làm lại</button>
-      </div>
+      <div><strong>Danh sách luyện nhanh (${total} câu)</strong> • <span class="muted">Chọn đáp án bất kỳ để hiện đúng/sai &amp; giải thích ngay!</span></div>
+      <span class="badge badge-teal">Đúng: ${correct}/${answered} (Tổng ${total} câu)</span>
     </div>
-    ${ds.items.map((item, idx) => {
-      const picked = ansMap[idx];
+    ${items.map((item, idx) => {
+      const picked = ansMap[item.uid];
       const hasPicked = picked !== undefined;
       return `
         <div class="mcq-card">
           <div class="mcq-top">
-            <span class="mcq-num">Câu ${idx + 1} / ${total}</span>
+            <span class="mcq-num">Câu ${idx + 1} / ${total} • <span class="badge badge-muted">Ch. ${item.ch}</span> <span class="muted" style="font-size:0.78rem">${item.source}</span></span>
             ${hasPicked ? `<span class="badge ${picked === item.answer ? "badge-success" : "badge-danger"}">${picked === item.answer ? "✓ Đúng" : "✗ Sai"}</span>` : ""}
           </div>
           <div class="mcq-q">${item.q}</div>
@@ -5394,7 +5981,7 @@ function renderDrillArena() {
                 else if (oi === picked) cls = "opt-wrong";
               }
               return `
-                <button class="mcq-opt ${cls}" ${hasPicked ? "disabled" : ""} onclick="answerDrill(${idx}, ${oi})">
+                <button class="mcq-opt ${cls}" ${hasPicked ? "disabled" : ""} onclick="answerDrill('${item.uid}', ${oi})">
                   <span class="opt-letter">${letters[oi]}</span>
                   <span>${opt}</span>
                 </button>
@@ -5408,14 +5995,9 @@ function renderDrillArena() {
   `;
 }
 
-function answerDrill(idx, optIdx) {
-  if (!state.drillAnswers[state.activeDrillKey]) state.drillAnswers[state.activeDrillKey] = {};
-  state.drillAnswers[state.activeDrillKey][idx] = optIdx;
-  renderDrillArena();
-}
-
-function resetDrillSet() {
-  state.drillAnswers[state.activeDrillKey] = {};
+function answerDrill(uid, optIdx) {
+  if (!state.drillAnswers[state.drillSource]) state.drillAnswers[state.drillSource] = {};
+  state.drillAnswers[state.drillSource][uid] = optIdx;
   renderDrillArena();
 }
 
